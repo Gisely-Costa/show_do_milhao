@@ -1,0 +1,152 @@
+ :root {
+            --cor-fundo: #0a0e21; /* Azul Marinho Escuro */
+            --cor-principal: #3498db; /* Azul Vívido para Destaque */
+            --cor-secundaria: #2ecc71; /* Verde (Correta) */
+            --cor-erro: #e74c3c; /* Vermelho (Incorreta) */
+            --cor-botoes: #f39c12; /* Laranja (Atenção/Ajuda) */
+            --cor-texto: #ecf0f1; /* Branco Gelo */
+            --fonte-titulo: 'Arial Black', sans-serif;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--cor-fundo);
+            color: var(--cor-texto);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        /* Título Principal */
+        #titulo-jogo {
+            font-family: var(--fonte-titulo);
+            font-size: 2.5em;
+            color: var(--cor-principal);
+            text-shadow: 2px 2px 4px #000;
+            margin-bottom: 30px;
+            animation: pulse 1.5s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        /* Container Principal do Quiz */
+        #quiz-container {
+            background-color: #1c233f;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 700px;
+            text-align: center;
+        }
+
+        /* Área da Questão */
+        #question-area {
+            min-height: 150px;
+            margin-bottom: 20px;
+            border: 1px solid var(--cor-principal);
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #1a1f33;
+        }
+
+        #question-area h2 {
+            font-size: 1.5em;
+            color: var(--cor-principal);
+            margin-bottom: 10px;
+        }
+
+        /* Botões de Opção */
+        .option-button {
+            background-color: #2c3e50;
+            color: var(--cor-texto);
+            border: none;
+            padding: 12px;
+            margin: 8px 0;
+            width: 100%;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: background-color 0.2s, transform 0.1s;
+            text-align: left;
+        }
+
+        .option-button:hover:not(:disabled) {
+            background-color: #34495e;
+            transform: translateY(-2px);
+        }
+
+        .correct {
+            background-color: var(--cor-secundaria) !important;
+        }
+
+        .incorrect {
+            background-color: var(--cor-erro) !important;
+            animation: shake 0.3s;
+        }
+        
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        /* Botoes de Controle (Pular, Desistir, God Mode) */
+        #controls-area {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .control-button {
+            padding: 10px 15px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        #btn-pular { background-color: var(--cor-botoes); color: #333; }
+        #btn-caderno { background-color: #7f8c8d; color: #fff; } /* Cinza */
+        #btn-desistir { background-color: var(--cor-erro); color: #fff; }
+        #btn-god-mode { background-color: #9b59b6; color: #fff; } /* Roxo para o God Mode */
+        
+        .control-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Area de Resultados e Placar */
+        #score-area, #result-screen {
+            font-size: 1.2em;
+            margin-top: 15px;
+        }
+        
+        #result-screen {
+            padding: 20px;
+            background-color: #1c233f;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+            display: none;
+        }
+
+        #result-screen button {
+            background-color: var(--cor-secundaria);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
